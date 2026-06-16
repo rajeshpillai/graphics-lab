@@ -89,11 +89,7 @@ public sealed partial class MainPage : Page
                 Width = 40,
                 Height = 40,
                 Padding = new Thickness(0),
-                Content = new FontIcon
-                {
-                    Glyph = string.IsNullOrEmpty(tool.IconGlyph) ? "" : tool.IconGlyph,
-                    FontSize = 18,
-                },
+                Content = ToolIcons.BuildIcon(tool),
             };
             ToolTipService.SetToolTip(btn, tool.Name);
             var captured = tool;
