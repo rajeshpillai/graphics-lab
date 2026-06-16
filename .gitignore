@@ -1,0 +1,67 @@
+# Single .gitignore for the whole graphics-labs monorepo.
+# Covers build artifacts across the languages/toolchains used by the experiments.
+
+# ---------------------------------------------------------------------------
+# .NET / C# (csharp/*)
+# ---------------------------------------------------------------------------
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userprefs
+*.cache
+*.dll.config
+.vs/
+artifacts/
+project.lock.json
+*.nuget.props
+*.nuget.targets
+
+# Uno / WinUI generated layout & resources
+*.xr.xml
+*.SdkResolver.*.proj.Backup.tmp
+
+# ---------------------------------------------------------------------------
+# Rust (rust/*)
+# ---------------------------------------------------------------------------
+target/
+Cargo.lock
+
+# ---------------------------------------------------------------------------
+# Zig (zig/*)
+# ---------------------------------------------------------------------------
+zig-cache/
+zig-out/
+.zig-cache/
+
+# ---------------------------------------------------------------------------
+# C / C++ (c/*)
+# ---------------------------------------------------------------------------
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.exe
+*.out
+build/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+
+# ---------------------------------------------------------------------------
+# Editors / OS
+# ---------------------------------------------------------------------------
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# ---------------------------------------------------------------------------
+# Keep editor configs that ARE useful to share (do not ignore):
+#   .vscode/, .editorconfig, .run/ are intentionally tracked per-experiment.
+# ---------------------------------------------------------------------------

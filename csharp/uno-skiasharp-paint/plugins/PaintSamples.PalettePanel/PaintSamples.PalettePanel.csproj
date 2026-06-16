@@ -1,0 +1,30 @@
+<Project Sdk="Uno.Sdk">
+  <PropertyGroup>
+    <!-- Plugin only needs the desktop/Skia head, matching the host. -->
+    <TargetFrameworks>net9.0-desktop</TargetFrameworks>
+    <UnoSingleProject>true</UnoSingleProject>
+    <OutputType>Library</OutputType>
+    <GenerateLibraryLayout>true</GenerateLibraryLayout>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Emit a .deps.json for the host's AssemblyDependencyResolver. -->
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+
+    <UnoFeatures>
+      SkiaRenderer;
+    </UnoFeatures>
+  </PropertyGroup>
+
+  <!--
+    Contract assemblies are shared with the host (not copied to the plugin output). The Uno/WinUI and
+    SkiaSharp assemblies are likewise provided by the host at runtime: PluginLoadContext forces any
+    assembly the host already loaded to resolve to the host's single copy, so a UIElement built here
+    is the same type the host casts to.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\Paint.Core\Paint.Core.csproj"
+                      Private="false" ExcludeAssets="runtime" />
+    <ProjectReference Include="..\..\Paint.Plugins.Abstractions\Paint.Plugins.Abstractions.csproj"
+                      Private="false" ExcludeAssets="runtime" />
+  </ItemGroup>
+</Project>
